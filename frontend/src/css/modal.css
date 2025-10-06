@@ -1,0 +1,127 @@
+/* --- Overlay พื้นหลัง --- */
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.6);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+  
+}
+
+/* --- กล่องเนื้อหา Modal --- */
+.modal-content {
+  background-color: #fff;
+  border-radius: 12px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+  width: 90%;
+  max-width: 700px;
+  max-height: 90vh;
+  position: relative;
+  display: flex;
+  flex-direction: column; 
+}
+
+.modal-header {
+  padding: 24px 30px;
+  border-bottom: 1px solid #eef2f5;
+  flex-shrink: 0; /* ไม่ให้ส่วนนี้หดตัว */
+}
+
+.modal-header h3 {
+  margin: 0;
+  font-size: 22px;
+  color: #1e293b;
+  padding-right: 40px; /* เพิ่มที่ว่างให้ปุ่มปิด */
+}
+
+.modal-body {
+  padding: 24px 30px;
+  overflow-y: auto; /* กำหนดให้ส่วนนี้ scroll ได้ */
+  line-height: 1.7;
+}
+
+.modal-body p {
+  margin: 0 0 12px 0;
+  color: #000000;
+}
+.modal-body p strong {
+  color: #000000;
+  font-weight: 600;
+  margin-right: 8px;
+}
+
+/* --- ปุ่มปิด (กากบาท) --- */
+.close-button {
+  position: absolute;
+  top: 15px;
+  right: 15px;
+  font-size: 28px;
+  font-weight: bold;
+  cursor: pointer;
+  color: #94a3b8;
+  background: none;
+  border: none;
+  line-height: 1;
+  transition: color 0.2s ease;
+}
+
+.close-button:hover {
+  color: #1e293b;
+}
+
+/* --- ส่วนของไฟล์แนบ --- */
+.attached-files-container {
+  margin-top: 24px;
+  padding-top: 20px;
+  border-top: 1px solid #eef2f5;
+}
+.attached-files-container .file-item {
+  width: fit-content;
+}
+
+.attached-files-container > p { 
+  margin-top: 0;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.attached-files {
+  display: flex;
+  flex-direction: row; /* เรียงไฟล์เป็นแนวนอน */
+  gap: 3px;
+}
+
+.file-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 12px;
+  background-color: #f8fafc;
+  border-radius: 6px;
+  border: 1px solid #eef2f5;
+  transition: background-color 0.2s;
+}
+
+.file-item:hover {
+    background-color: #f1f5f9;
+}
+
+.file-item i {
+  font-size: 18px;
+  color: #000000;
+}
+
+.file-item .file-link {
+  text-decoration: none;
+  color: #3b82f6;
+  font-weight: 500;
+}
+
+.file-item .file-link:hover {
+  text-decoration: underline;
+}

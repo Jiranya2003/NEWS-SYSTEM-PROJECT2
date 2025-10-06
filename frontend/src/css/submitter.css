@@ -1,0 +1,844 @@
+/* ============================Top Bar============================*/
+.top-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #d4f2f9;
+  padding: 20px;
+  border-radius: 12px;
+  margin-bottom: 20px;
+}
+
+.top-bar h2 {
+  margin: 0;
+  color: #003366;
+  font-size: 28px;
+}
+
+/* ปรับสไตล์ปุ่ม "เพิ่มข่าว" */
+.add-news-btn {
+  background-color: #0078A0;
+  color: white;
+  border: none;
+  padding: 10px 18px;
+  border-radius: 6px;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.add-news-btn:hover {
+  background-color: #005f7f;
+}
+
+/* ============================MAIN============================*/
+
+.table-wrapper {
+  background-color: #f5f9ff;
+  border-bottom-left-radius: 12px;
+  border-bottom-right-radius: 12px;
+  overflow: hidden; 
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+  margin-top: 20px;
+}
+
+.submitter-main-table {
+  width: 100%;
+  background-color: white;
+  border-radius: 12px;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+  margin-top: 20px;
+  border-collapse: collapse;
+}
+
+.submitter-main-table th,
+.submitter-main-table td {
+  padding: 12px 20px;
+  text-align: left;
+  border-bottom: 1px solid #f0f0f0;
+  font-size: 16px;
+}
+
+.submitter-main-table th {
+  background-color: transparent;
+  font-weight: bold;
+  color: #003366;
+  text-align: center;
+}
+
+.submitter-main-table td {
+  font-size: 14px;
+  color: #333;
+}
+
+/* ให้แถวในตารางมีพื้นหลังที่แตกต่างกันเมื่อ hover */
+.submitter-main-table tr:hover {
+  background-color: #f9f9f9;
+}
+
+/* ปรับสไตล์ปุ่มในตาราง */
+.submitter-main-table button {
+  /* margin-right: 5px;*/
+  padding: 6px 14px;
+  border-radius: 6px;
+  border: none;
+  cursor: pointer;
+  font-size: 14px; /* ปรับขนาด font เล็กน้อย */
+  /* font-weight: 600; */
+  transition: all 0.3s ease;
+  color: white;
+}
+
+/* ✅ เพิ่มส่วนนี้เข้ามาเพื่อจัดกลางให้ปุ่มในช่องสุดท้าย */
+.submitter-main-table td:last-child {
+  display: flex;
+  justify-content: center; /* จัดให้อยู่ตรงกลางแนวนอน */
+  align-items: center;    /* จัดให้อยู่ตรงกลางแนวตั้ง */
+  gap: 8px;               /* กำหนดระยะห่างระหว่างปุ่ม */
+}
+
+
+.submitter-main-table button:nth-child(1) {
+  background-color: #007bff; /* สีน้ำเงิน สำหรับ "รายละเอียด" */
+  /* color: #000; <-- เอาออกไปใช้สีขาวจาก .submitter-main-table button แทน */
+}
+
+.submitter-main-table button:nth-child(2) {
+  background-color: #ffc107; /* สีเหลืองสำหรับ "แก้ไข" */
+  color: #212529; /* สำหรับสีเหลือง ใช้ตัวอักษรสีเข้มจะอ่านง่ายกว่า */
+}
+
+.submitter-main-table button:nth-child(3),
+.review-button { 
+  background-color: #dc3545; 
+  /* color: white; <-- เอาออกไปใช้สีขาวจาก .submitter-main-table button แทน */
+}
+
+/* แก้ไขสีปุ่ม "ตรวจสอบ" ให้เป็นสีเขียวตาม workflow ที่คุยกัน */
+.review-button {
+    background-color: #28a745; /* สีเขียว */
+}
+
+
+.submitter-main-table button:hover {
+  opacity: 0.8;
+  transform: translateY(-2px);
+}
+
+.submitter-main-content {
+  flex: 1;
+  padding: 20px 40px;
+  background-color: #eaf4fb;
+  margin-left: 250px;
+}
+
+.submitter-main-content table {
+  width: 100%;
+  margin-top: 0px;
+  border-collapse: collapse;
+}
+
+.submitter-main-layout {
+  display: flex;
+  min-height: 100vh;
+}
+
+.submitter-main-table button:disabled {
+  background-color: #ccc;
+  color: #666;
+  cursor: not-allowed;    /* เปลี่ยน cursor เป็นรูปห้าม */
+  opacity: 0.6;           
+}
+
+/* ============================Add============================*/
+
+/* Layout หลัก */
+.submitter-add-layout {
+  display: flex;
+  min-height: 100vh;
+}
+
+.submitter-add-content {
+  flex: 1;
+  padding: 30px 40px;
+  background-color: #eaf4fb;
+  margin-left: 250px;
+}
+
+.submitter-add-form-wrapper {
+  background-color: #ffffff;
+  padding: 24px 30px;
+  border-radius: 12px;
+  border-bottom-left-radius: 12px;
+  border-bottom-right-radius: 12px;
+  overflow: hidden; 
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+  margin-top: 20px;
+}
+
+/* กลุ่มฟอร์ม */
+.submitter-add-form-group {
+  margin-bottom: 22px;
+  display: flex;
+  flex-direction: column;
+}
+
+.submitter-add-form-group label {
+  margin-bottom: 8px;
+  font-weight: 600;
+  color: #003366;
+}
+
+.submitter-add-form-group input,
+.submitter-add-form-group select,
+.submitter-add-form-group textarea {
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  font-size: 16px;
+}
+
+/* กลุ่ม checkbox */
+.submitter-add-checkbox-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding-top: 5px;
+}
+
+.submitter-add-checkbox-group label {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 14px;
+}
+
+/* ปุ่มบันทึก */
+.submitter-add-submit {
+  margin-top: 30px;
+  text-align: center;
+}
+
+.submitter-add-submit button {
+  background-color: #007bff;
+  color: white;
+  padding: 12px 28px;
+  border: none;
+  border-radius: 8px;
+  font-size: 16px;
+  cursor: pointer;
+  transition: background-color 0.3s;
+}
+
+.submitter-add-submit button:hover {
+  background-color: #0056b3;
+}
+
+/* ข้อความ error/success */
+.submitter-add-error {
+  color: red;
+  font-weight: bold;
+  margin-bottom: 10px;
+}
+
+.submitter-add-success {
+  color: green;
+  font-weight: bold;
+  margin-bottom: 10px;
+}
+
+/* แนบไฟล์ */
+
+.attached-files {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+  margin-top: 1rem;
+}
+
+.attached-image {
+  width: 120px;
+  height: auto;
+  border-radius: 5px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+  cursor: pointer;
+  transition: transform 0.2s ease;
+}
+
+.attached-image:hover {
+  transform: scale(1.05);
+}
+
+/* ตั้งค่า modal-content ให้สามารถเลื่อนเนื้อหาภายในได้ */
+.modal-content {
+  max-height: 80vh; /* จำกัดความสูงของ modal ให้อยู่ที่ 80% ของความสูงหน้าจอ */
+  overflow-y: auto; /* เปิดการเลื่อนในแนวตั้ง */
+  padding: 20px;
+  background-color: white;
+  border-radius: 8px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  width: 80%;  /* ความกว้างของ modal สามารถปรับได้ */
+  max-width: 900px; /* จำกัดความกว้างของ modal */
+}
+
+/* ถ้าคุณต้องการให้ overlay ขยายเต็มหน้าจอ */
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.5);  /* สีมืดเบื้องหลัง */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+}
+
+/* กำหนดสไตล์ของปุ่มปิด modal */
+.close-button {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  font-size: 24px;
+  font-weight: bold;
+  cursor: pointer;
+  color: #aaa;
+  background: transparent;
+  border: none;
+  padding: 0;
+}
+
+/* ปรับสไตล์เมื่อเลื่อน mouse ไปที่ปุ่มปิด */
+.close-button:hover {
+  color: #333;
+}
+
+
+/* กล่องอัปโหลดไฟล์ */
+.file-upload-container {
+  position: relative;
+  width: 100%;
+  max-width: 500px;
+  height: 200px;
+  margin: 20px auto;
+  padding: 20px;
+  border: 2px dashed #007bff;
+  border-radius: 8px;
+  background-color: #f8f9fa;
+  text-align: center;
+  color: #007bff;
+  font-size: 16px;
+  cursor: pointer;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  transition: background-color 0.3s ease;
+}
+
+.file-upload-container:hover {
+  background-color: #e9ecef;
+}
+
+.file-upload-container p {
+  font-size: 14px;
+  color: #007bff;
+}
+
+/* ปุ่มการเลือกไฟล์ */
+.file-upload-container input[type="file"] {
+  display: none;
+}
+
+.choose-file-btn {
+  padding: 12px 20px;
+  background-color: #007bff;
+  color: #fff;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: bold;
+  transition: background-color 0.3s ease;
+}
+
+.choose-file-btn:hover {
+  background-color: #0056b3;
+}
+
+/* ไอคอนที่แสดงในกล่อง (เพิ่มหรือสามารถใช้งานไอคอนเองได้) */
+.file-upload-container::before {
+  content: url('https://upload.wikimedia.org/wikipedia/commons/thumb/7/77/Cloud-upload-1.svg/32px-Cloud-upload-1.svg.png');
+  margin-bottom: 10px;
+  width: 50px;
+  height: 50px;
+  object-fit: cover;
+  display: block;
+}
+
+/* สำหรับการแสดงไฟล์ที่เลือกแล้ว */
+.file-preview-box {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 20px;
+  padding: 10px;
+  background-color: #f8f9fa;
+  border-radius: 8px;
+  border: 1px solid #ddd;
+}
+
+.file-item {
+  display: flex;
+  align-items: center;
+  background-color: #fff;
+  border: 1px solid #ddd;
+  border-radius: 5px;
+  padding: 8px;
+  width: 150px;
+  margin: 5px;
+  justify-content: space-between;
+  box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.file-item img {
+  width: 50px;
+  height: 50px;
+  object-fit: cover;
+  border-radius: 5px;
+}
+
+.file-item p {
+  font-size: 12px;
+  color: #333;
+  margin: 0;
+}
+
+.file-item button {
+  background-color: #ff5b5b;
+  color: #fff;
+  border: none;
+  padding: 5px 8px;
+  border-radius: 5px;
+  cursor: pointer;
+  font-size: 12px;
+}
+
+.file-item button:hover {
+  background-color: #e04747;
+}
+
+/* สำหรับปุ่มอัปเดต */
+.submitter-add-submit button {
+  background-color: #007bff;
+  color: white;
+  font-weight: bold;
+  padding: 12px 20px;
+  border-radius: 6px;
+  cursor: pointer;
+  border: none;
+  width: 100%;
+  transition: background-color 0.3s ease;
+}
+
+.submitter-add-submit button:hover {
+  background-color: #0056b3;
+}
+
+/* ============================แนบไฟล์ในแถวเดียวกัน (SubmitterAdd.jsx)============================ */
+
+.submitter-add-attachments {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-top: 16px;
+}
+
+.submitter-file-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background-color: #fff;
+  border: 1px solid #ddd;
+  padding: 10px;
+  border-radius: 8px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+}
+
+.submitter-file-image {
+  width: 60px;
+  height: 60px;
+  object-fit: cover;
+  border-radius: 5px;
+  box-shadow: 0 0 4px rgba(0, 0, 0, 0.15);
+}
+
+.submitter-file-icon {
+  font-size: 24px;
+}
+
+.submitter-file-name {
+  font-size: 14px;
+  color: #333;
+  flex-grow: 1;
+  max-width: 200px;
+  word-break: break-word;
+}
+
+.submitter-file-delete-btn {
+  background-color: #dc3545;
+  color: white;
+  border: none;
+  padding: 6px 12px;
+  border-radius: 5px;
+  cursor: pointer;
+  font-size: 13px;
+  transition: background-color 0.2s ease;
+}
+
+.submitter-file-delete-btn:hover {
+  background-color: #c82333;
+}
+
+
+/* ============================ SubmitterFeedback.jsx ============================ */
+
+.review-container {
+  background-color: #ffffff;
+  padding: 24px 30px;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  margin-top: 20px;
+}
+
+.news-details-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr; /* แบ่งเป็น 2 คอลัมน์ */
+  gap: 16px 24px; /* ระยะห่างระหว่างแถวและคอลัมน์ */
+  margin-bottom: 20px;
+  line-height: 1.6;
+}
+
+.detail-item {
+  font-size: 16px;
+}
+
+.detail-item.full-width {
+  grid-column: 1 / -1; /* ทำให้เต็มความกว้าง */
+}
+
+.detail-item strong {
+  color: #003366;
+  margin-right: 8px;
+}
+
+.attached-files-container .file-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px;
+  background-color: #f5f9ff;
+  border-radius: 6px;
+  margin-bottom: 8px;
+}
+
+.attached-files-container .file-item a {
+  text-decoration: none;
+  color: #007bff;
+  font-weight: 500;
+}
+
+.attached-files-container .file-item a:hover {
+  text-decoration: underline;
+}
+
+.file-item .del-file-btn {
+  background-color: transparent; /* หรือเอาออกถ้าไม่ต้องการ */
+  color: #94a3b8;
+  border: none;
+  border-radius: 8%;
+  width: 15px;
+  height: 15px;
+  font-size: 10px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  padding: 15px 15px;
+  margin: -4px;
+}
+
+.file-item .del-file-btn:hover {
+  background-color: #fb7777;
+}
+
+.review-container hr {
+  border: none;
+  border-top: 1px solid #e0e0e0;
+  margin: 24px 0;
+}
+
+.review-actions h3 {
+  color: #003366;
+  margin-bottom: 16px;
+}
+
+.review-actions .form-group label {
+  font-weight: 600;
+  margin-bottom: 8px;
+  display: block;
+}
+
+.review-actions textarea {
+  width: 100%;
+  padding: 10px;
+  font-size: 16px;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+  resize: vertical;
+  min-height: 100px;
+}
+
+.review-actions .action-buttons {
+  display: flex;
+  justify-content: flex-end; /* จัดปุ่มไปทางขวา */
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.review-actions button {
+  padding: 10px 24px;
+  font-size: 16px;
+  font-weight: 600;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  color: white;
+}
+
+.review-actions .revision-button {
+  background-color: #f0ad4e; /* สีส้ม */
+}
+
+.review-actions .approve-button {
+  background-color: #28a745; /* สีเขียว */
+}
+
+.review-actions button:hover {
+  opacity: 0.85;
+  transform: translateY(-2px);
+}
+
+.editor-notes-box {
+  background-color: #fffbe6;
+  border-left: 5px solid #f59e0b;
+  padding: 16px 20px;
+  margin: 20px 0;
+  border-radius: 8px;
+}
+
+.editor-notes-box strong {
+  color: #b45309;
+  font-size: 15px;
+}
+
+.editor-notes-box p {
+  margin: 8px 0 0 0;
+  font-style: italic;
+  line-height: 1.6;
+  color: #51240b;
+}
+
+/* ============================ SubmitterHistory.jsx ============================ */
+
+/* ใช้คลาสที่มีอยู่แล้วในระบบเพื่อความสอดคล้องกัน */
+.submitter-main-layout {
+  display: flex;
+  min-height: 100vh;
+}
+
+.submitter-main-content {
+  flex: 1;
+  padding: 20px 40px;
+  background-color: #eaf4fb;
+  margin-left: 250px;
+}
+
+.top-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #d4f2f9;
+  padding: 20px;
+  border-radius: 12px;
+  margin-bottom: 20px;
+}
+
+.top-bar h2 {
+  margin: 0;
+  color: #003366;
+  font-size: 28px;
+  display: flex; /* เพื่อจัดไอคอนและข้อความให้อยู่ในแถวเดียวกัน */
+  align-items: center;
+  gap: 12px; /* ระยะห่างระหว่างไอคอนและข้อความ */
+}
+
+.top-bar .header-icon {
+  font-size: 32px; 
+  color: #0078A0;
+}
+
+.submitter-main-table {
+  width: 100%;
+  background-color: white;
+  border-radius: 12px;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+  margin-top: 20px;
+  border-collapse: collapse;
+}
+
+.submitter-main-table th,
+.submitter-main-table td {
+  padding: 12px 20px;
+  text-align: left;
+  border-bottom: 1px solid #f0f0f0;
+  font-size: 16px;
+}
+
+.submitter-main-table th {
+  background-color: transparent;
+  font-weight: bold;
+  color: #003366;
+  text-align: center;
+}
+
+.submitter-main-table td {
+  font-size: 14px;
+  color: #333;
+}
+
+.submitter-main-table tr:hover {
+  background-color: #f9f9f9;
+}
+
+.status-badge {
+  padding: 5px 10px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: bold;
+  color: #fff;
+  text-transform: uppercase;
+}
+
+.status-badge.published {
+  background-color: #28a745; /* สีเขียวสำหรับสถานะ 'เผยแพร่แล้ว' */
+}
+
+
+/* ปุ่มดูรายละเอียดในตาราง */
+.detail-button {
+    background-color: #0078A0; /* ใช้สีน้ำเงินหลักของโปรเจกต์ */
+    color: white;
+    border: none;
+    padding: 10px 20px; /* ปรับ padding ให้สมดุล */
+    border-radius: 8px; /* ปรับขอบให้มนขึ้นเล็กน้อย */
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 600; /* ทำให้ตัวอักษรดูหนาขึ้น */
+    width: 150px;
+    transition: all 0.3s ease; /* เพิ่ม transition ให้ดู smooth */
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1); /* เพิ่มเงาให้ปุ่มดูมีมิติ */
+}
+
+.detail-button:hover {
+    background-color: #005f7f; /* สีเข้มขึ้นเมื่อ hover */
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2); /* เพิ่มเงาให้เข้มขึ้น */
+    transform: translateY(-2px); /* ขยับปุ่มขึ้นเล็กน้อย */
+}
+
+/* สไตล์สำหรับส่วนตัวกรองและค้นหา */
+.top-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #d4f2f9;
+    padding: 20px;
+    border-radius: 12px;
+    margin-bottom: 20px;
+}
+
+.top-bar .header-left {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.top-bar .header-right {
+    position: relative; /* เพื่อให้ dropdown อยู่ในตำแหน่งที่ถูกต้อง */
+}
+
+.top-bar h2 {
+    margin: 0;
+    color: #003366;
+    font-size: 28px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.top-bar .header-icon {
+    font-size: 32px;
+    color: #0078A0;
+}
+
+
+/* สไตล์สำหรับเมนู Dropdown */
+.filter-dropdown {
+    position: absolute;
+    top: 100%;
+    right: 0;
+    background-color: #fff;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    padding: 15px;
+    margin-top: 10px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    z-index: 10;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    min-width: 250px;
+}
+
+.filter-group {
+    display: flex;
+    flex-direction: column;
+}
+
+.filter-group label {
+    font-size: 14px;
+    color: #003366;
+    margin-bottom: 8px;
+    font-weight: bold;
+}
+
+.filter-group select {
+    padding: 8px 12px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-size: 14px;
+    background-color: #fff;
+    cursor: pointer;
+}
+.menu-toggle {
+    background: none;
+    border: none;
+    padding: 0;
+    width: auto;
+    height: auto;
+    cursor: pointer;
+    outline: none;
+}
+

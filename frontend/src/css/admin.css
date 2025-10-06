@@ -1,0 +1,615 @@
+/* ======================== */
+/* admin.css */
+/* ======================== */
+.admin-main-layout {
+  display: flex;
+  min-height: 100vh;
+}
+
+.admin-main-content {
+  flex-grow: 1;
+  padding: 30px;
+  background-color: #eaf4fb;
+  box-sizing: border-box;
+  margin-left: 250px;
+}
+
+.top-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #d4f2f9;
+  padding: 20px;
+  border-radius: 12px;
+  margin-bottom: 20px;
+}
+
+.top-bar h2 {
+  margin: 0;
+  color: #003366;
+  font-size: 28px;
+}
+
+/* ปุ่มกรองสถานะ */
+.filter-buttons {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 20px;
+  overflow-x: auto;
+}
+
+.filter-buttons button {
+  padding: 8px 12px;
+  background-color: #8CDEEF;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.filter-buttons button:hover {
+  background-color: #7ac1cf;
+}
+
+.filter-buttons .active {
+  background-color: #679ea9;
+}
+
+/* ======================== */
+/* ตารางข่าว */
+.news-table-container {
+  background-color: white;
+  border-radius: 12px;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+  overflow: hidden;
+  width: 100%;
+}
+
+.news-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 16px;
+}
+
+.news-table th {
+  color: #003366;
+  font-weight: bold;
+  padding: 8px 20px;
+  text-align: left;
+  border-bottom: 1px solid #ddd;
+}
+
+.news-table tr:hover {
+  background-color: #f1f1f1;
+}
+
+.news-table td {
+  font-size: 14px;
+  color: #000000;
+  padding: 1px 20px;
+  text-align: left;
+  border-bottom: 1px solid #ddd;
+}
+
+.news-table td:first-child {
+  width: 500px; /* หรือค่าที่คุณต้องการ */
+}
+
+.news-table td:nth-child(2){
+  width: 220px;  
+}
+
+.news-table td:nth-child(3) {
+  width: 220px;  
+}
+
+.news-table td:last-child {
+  white-space: nowrap;
+}
+
+.details-button {
+  background-color: #3b82f6;
+  color: white;
+  border: none;
+  padding: 8px 18px;
+  border-radius: 6px;
+  font-size: 14px;
+  cursor: pointer;
+  white-space: nowrap;
+  min-width: 100px;
+}
+
+.details-button:hover {
+  background-color: #2563eb;
+}
+
+.no-data-row td {
+  text-align: center !important; /* จัดให้อยู่กลางเสมอ */
+  padding: 15px !important; /* เพิ่ม padding บน-ล่าง */
+  color: #94a3b8; /* สีเทา */
+  font-style: italic;
+  font-size: 16px;
+}
+
+/* เอาเส้นขอบล่างและ hover effect ออก */
+.no-data-row:hover {
+  background-color: #ffffff !important;
+}
+.no-data-row td {
+  border-bottom: none !important;
+}
+
+/* ============================permission============================*/
+
+.permission-content-area {
+  flex-grow: 1;
+  padding: 30px;
+  background-color: #eaf4fb;
+  margin-left: 250px;
+}
+
+.permission-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #d4f2f9;
+  padding: 20px;
+  border-radius: 12px;
+  margin-bottom: 20px;
+}
+
+.permission-add-btn {
+  background-color: #0078A0;
+  color: white;
+  border: none;
+  padding: 10px 18px;
+  border-radius: 6px;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.permission-add-btn:hover {
+  background-color: #005f7f;
+}
+
+.permission-form {
+  background: #ffffff;
+  border-radius: 12px;
+  padding: 20px;
+  margin-bottom: 20px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.permission-form input,
+.permission-form select {
+  padding: 8px;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+  flex: 1 1 200px;
+}
+
+.permission-save-btn {
+  background-color: #28a745;
+  color: white;
+  border: none;
+  padding: 10px 18px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.permission-save-btn:hover {
+  background-color: #218838;
+}
+
+.permission-table {
+  width: 100%;
+  background-color: white;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+}
+
+.permission-table th, .permission-table td {
+  padding: 12px;
+  text-align: left;
+  border-bottom: 1px solid #ddd;
+}
+
+.permission-table button {
+  margin-right: 8px;
+  padding: 5px 10px;
+  border-radius: 4px;
+  border: none;
+  cursor: pointer;
+}
+
+.permission-table button:nth-child(1) {
+  background-color: #ffc107; /* สีเหลือง */
+  color: #000;
+}
+
+.permission-table button:nth-child(2) {
+  background-color: #dc3545; /* สีแดง */
+  color: #fff;
+}
+
+
+/* =======================assign======================== */
+.assign-content-area {
+  flex-grow: 1;
+  padding: 30px;
+  background-color: #e9f7fb;
+  margin-left: 250px;
+}
+
+.assign-header {
+  padding: 20px;
+  background: #d4f2f9;
+  border-radius: 12px;
+  margin-bottom: 20px;
+}
+
+.assign-table {
+  width: 100%;
+  background-color: white;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 0 10px rgba(0,0,0,0.1);
+}
+
+.assign-table th, 
+.assign-table td {
+  padding: 16px 20px;
+  text-align: left;
+  border-bottom: 1px solid #f0f0f0;
+  font-size: 16px;
+}
+
+.assign-table th {
+  color: #003366;
+}
+
+.assign-table button {
+  margin-right: 8px;
+  padding: 5px 10px;
+  border-radius: 4px;
+  border: none;
+  cursor: pointer;
+  width: auto;    /* ปรับความกว้างตามข้อความ */
+}
+
+/* ปุ่มมอบหมาย */
+.assign-table .assign-button {
+  background-color: #ffc107; /* สีเหลือง */
+  color: #000;
+}
+
+/* ปุ่มบันทึก */
+.assign-table .save-button {
+  background-color: #28a745; /* สีเขียว */
+  color: white;
+}
+
+/* ปุ่มยกเลิก */
+.assign-table .cancel-button {
+  background-color: #dc3545; /* สีแดง */
+  color: white;
+}
+
+/* ปุ่มแก้ไข */
+.assign-table .edit-button {
+  background-color: #007bff; /* สีฟ้า */
+  color: white;
+}
+
+/* ============================================ Dashboard ============================================ */
+
+.admin-dashboard-layout {
+  display: flex;
+  min-height: 100vh;
+}
+
+.admin-dashboard-content {
+  flex: 1;
+  padding: 30px;
+  background-color: #eaf4fb;
+  margin-left: 250px;
+}
+
+.admin-dashboard-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #d4f2f9;
+  padding: 20px;
+  border-radius: 12px;
+  margin-bottom: 20px;
+}
+
+.admin-dashboard-stats-container {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr); 
+  gap: 24px;
+}
+
+.admin-dashboard-stat-box {
+  background-color: #ffffff;
+  padding: 24px;
+  border-radius: 16px;
+  box-shadow: 0 4px_20px rgba(0, 0, 0, 0.06);
+  grid-column: span 2; 
+}
+
+.admin-dashboard-stat-box1 {
+  background-color: #ffffff;
+  padding: 24px;
+  border-radius: 16px;
+  box-shadow: 0 4px_20px rgba(0, 0, 0, 0.06);
+  grid-column: span 3; 
+}
+
+.admin-dashboard-chart {
+  height: 150px;
+  background-color: #f0f0f0;
+  border-radius: 5px;
+}
+
+.admin-dashboard-bars .bar {
+  background-color: #80d4ff;
+  margin: 8px 0;
+  padding: 8px;
+  border-radius: 4px;
+  color: #fff;
+}
+
+.admin-dashboard-target-bars {
+  width: 100%;
+}
+
+.target-bar-wrapper {
+  margin-bottom: 10px;
+}
+
+.target-label {
+  font-size: 14px;
+  display: block;
+  margin-bottom: 4px;
+}
+
+.target-bar-bg {
+  background-color: #e0e0e0;
+  height: 18px;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.target-bar-fill {
+  background-color: #2196f3;
+  height: 100%;
+  transition: width 0.5s ease;
+}
+
+.admin-dashboard-stat-box.overdue {
+  background-color: #fef2f2; /* พื้นหลังแดงอ่อน */
+  border: 1px solid #fecaca;
+}
+.admin-dashboard-stat-box.overdue h3 {
+  color: #b91c1c; /* ตัวอักษรแดงเข้ม */
+}
+.admin-dashboard-stat-box.overdue p {
+  color: #ef4444; /* ตัวเลขสีแดง */
+}
+
+/* --- สไตล์สำหรับช่องเลือกเดือน --- */
+.month-picker {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.month-picker label {
+  font-size: 14px;
+  font-weight: 600;
+  color: #475569;
+}
+.month-picker input[type="month"] {
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  padding: 6px 10px;
+  font-size: 14px;
+  color: #334155;
+}
+
+/* ============================ adminHistory.jsx ============================ */
+
+/* ใช้คลาสที่มีอยู่แล้วในระบบเพื่อความสอดคล้องกัน */
+.submitter-main-layout {
+  display: flex;
+  min-height: 100vh;
+}
+
+.submitter-main-content {
+  flex: 1;
+  padding: 20px 40px;
+  background-color: #eaf4fb;
+  margin-left: 250px;
+}
+
+.top-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #d4f2f9;
+  padding: 20px;
+  border-radius: 12px;
+  margin-bottom: 20px;
+}
+
+.top-bar h2 {
+  margin: 0;
+  color: #003366;
+  font-size: 28px;
+  display: flex; /* เพื่อจัดไอคอนและข้อความให้อยู่ในแถวเดียวกัน */
+  align-items: center;
+  gap: 12px; /* ระยะห่างระหว่างไอคอนและข้อความ */
+}
+
+.top-bar .header-icon {
+  font-size: 32px; 
+  color: #0078A0;
+}
+
+.submitter-main-table {
+  width: 100%;
+  background-color: white;
+  border-radius: 12px;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+  margin-top: 20px;
+  border-collapse: collapse;
+}
+
+.submitter-main-table th,
+.submitter-main-table td {
+  padding: 12px 20px;
+  text-align: left;
+  border-bottom: 1px solid #f0f0f0;
+  font-size: 16px;
+}
+
+.submitter-main-table th {
+  background-color: transparent;
+  font-weight: bold;
+  color: #003366;
+  text-align: center;
+}
+
+.submitter-main-table td {
+  font-size: 14px;
+  color: #333;
+}
+
+.submitter-main-table tr:hover {
+  background-color: #f9f9f9;
+}
+
+.status-badge {
+  padding: 5px 10px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: bold;
+  color: #fff;
+  text-transform: uppercase;
+}
+
+.status-badge.published {
+  background-color: #28a745; /* สีเขียวสำหรับสถานะ 'เผยแพร่แล้ว' */
+}
+
+
+/* ปุ่มดูรายละเอียดในตาราง */
+.detail-button {
+    background-color: #0078A0; /* ใช้สีน้ำเงินหลักของโปรเจกต์ */
+    color: white;
+    border: none;
+    padding: 10px 20px; /* ปรับ padding ให้สมดุล */
+    border-radius: 8px; /* ปรับขอบให้มนขึ้นเล็กน้อย */
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 600; /* ทำให้ตัวอักษรดูหนาขึ้น */
+    width: 150px;
+    transition: all 0.3s ease; /* เพิ่ม transition ให้ดู smooth */
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1); /* เพิ่มเงาให้ปุ่มดูมีมิติ */
+}
+
+.detail-button:hover {
+    background-color: #005f7f; /* สีเข้มขึ้นเมื่อ hover */
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2); /* เพิ่มเงาให้เข้มขึ้น */
+    transform: translateY(-2px); /* ขยับปุ่มขึ้นเล็กน้อย */
+}
+
+/* สไตล์สำหรับส่วนตัวกรองและค้นหา */
+.top-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #d4f2f9;
+    padding: 20px;
+    border-radius: 12px;
+    margin-bottom: 20px;
+}
+
+.top-bar .header-left {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.top-bar .header-right {
+    position: relative; /* เพื่อให้ dropdown อยู่ในตำแหน่งที่ถูกต้อง */
+}
+
+.top-bar h2 {
+    margin: 0;
+    color: #003366;
+    font-size: 28px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.top-bar .header-icon {
+    font-size: 32px;
+    color: #0078A0;
+}
+
+
+/* สไตล์สำหรับเมนู Dropdown */
+.filter-dropdown {
+    position: absolute;
+    top: 100%;
+    right: 0;
+    background-color: #fff;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    padding: 15px;
+    margin-top: 10px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    z-index: 10;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    min-width: 250px;
+}
+
+.filter-group {
+    display: flex;
+    flex-direction: column;
+}
+
+.filter-group label {
+    font-size: 14px;
+    color: #003366;
+    margin-bottom: 8px;
+    font-weight: bold;
+}
+
+.filter-group select {
+    padding: 8px 12px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-size: 14px;
+    background-color: #fff;
+    cursor: pointer;
+}
+.menu-toggle {
+    background: none;
+    border: none;
+    padding: 0;
+    width: auto;
+    height: auto;
+    cursor: pointer;
+    outline: none;
+}
+

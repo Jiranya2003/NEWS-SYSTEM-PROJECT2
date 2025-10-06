@@ -1,0 +1,77 @@
+/* ให้ login-container ครอบจอทั้งหมดและจัดให้อยู่กลาง */
+.login-container {
+  height: 100vh;
+  width: 100%;
+  background: #e0f0ff;
+  display: flex;
+  justify-content: center; /* จัดกลางแนวนอน */
+  align-items: center;     /* จัดกลางแนวตั้ง */
+}
+
+/* รวม logo + login-box ไว้ใน login-content */
+.login-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center; /* ให้ logo กับกล่องอยู่ตรงกลางกัน */
+}
+
+/* โลโก้ */
+.logo img {
+  max-width: 220px;
+  margin-bottom: 30px;
+}
+
+.login-box {
+  width: 300px;  /* ลดความกว้างของกล่อง */
+  padding: 30px;
+  border-radius: 12px;
+  box-shadow: 0 0 10px #ccc;
+  text-align: center;
+  background: white;
+}
+
+/* input + ไอคอน */
+.input-container {
+  position: relative;
+  width: 100%;
+  margin: 10px 0;
+}
+
+.input-container input {
+  width: 80%;
+  padding: 8px 30px 8px 30px; /* ลด padding ให้เล็กลง */
+  margin: 5px 0;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+  font-size: 14px; /* ปรับขนาดฟอนต์ให้เล็กลง */
+}
+
+/* ปรับขนาดไอคอนให้เล็กลง */
+.input-container i {
+  position: absolute;
+  left: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 16px; /* ลดขนาดไอคอน */
+  color: #2a7ae4;
+}
+
+button {
+  width: 30%;
+  padding: 10px;
+  margin: 10px 0;
+  border-radius: 6px;
+  border: none;
+  background-color: #2a7ae4;
+  color: white;
+  font-size: 16px;
+}
+
+button:hover {
+  background-color: #1f5bb1;
+}
+
+.error {
+  color: red;
+  margin-top: 10px;
+}
